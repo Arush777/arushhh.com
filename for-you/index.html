@@ -85,6 +85,10 @@ button{font:inherit;cursor:pointer}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(54px,13vw,120px);line-height:.95;margin:8px 0 18px;color:var(--deep)}
 .hero h1 em{font-style:italic;font-weight:500}
 .hero .since{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0}
+.song{margin:22px 0 26px;width:min(88vw,380px)}
+.song-label{font-family:var(--hand);font-size:24px;color:var(--rose);margin:0 0 8px}
+.song-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;border-radius:14px;overflow:hidden;background:#231a1d;box-shadow:0 12px 28px rgba(123,30,58,.2)}
+.song-frame iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hero .count{font-family:var(--serif);font-size:clamp(24px,5vw,34px);margin:6px 0 30px}
 .hero-strip{display:flex;justify-content:center;margin:10px 0 34px}
 .hero-strip img{width:clamp(92px,22vw,150px);aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-bottom-width:22px;box-shadow:0 10px 24px rgba(0,0,0,.15);margin:0 -10px}
@@ -135,6 +139,8 @@ button{font:inherit;cursor:pointer}
 .band .lead{max-width:620px;margin:0 auto 10px;color:var(--soft)}
 .band .kick{font-family:var(--hand);font-size:30px;color:var(--rose);margin:0}
 .me{background:linear-gradient(180deg,var(--bg),#f6e7e4)}
+.confess{max-width:620px;margin:26px auto 0;text-align:left;font-size:18px;line-height:1.75}
+.confess p{margin:0 0 18px}
 .me-list{list-style:none;padding:0;margin:30px auto 0;max-width:560px;text-align:left}
 .me-list li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed rgba(123,30,58,.2)}
 .me-list b{font-family:var(--serif);font-size:30px;color:var(--rose);line-height:1;min-width:26px}
@@ -231,7 +237,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
 <!-- ========== HERO ========== -->
 <header class="hero" id="top">
   <p class="kick">the story of us</p>
-  <h1>You <em>&amp;</em> Me</h1>
+  <h1>The QT <em>&amp;</em> Arush</h1>
   <div class="hero-strip">
     <img src="img/s/p03.jpg" alt="The two of us">
     <img src="img/s/p34.jpg" alt="You in the white sari with roses">
@@ -239,7 +245,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
     <img src="img/s/p87.jpg" alt="You in the hoodie">
   </div>
   <p class="since">since october 2023</p>
-  <p class="count" id="count">three years and counting</p>
+  <div class="song"><p class="song-label">our song ♪ Jutti Meri · Neha Bhasin</p><div class="song-frame"><div id="yt"></div></div></div>
   <p class="scroll-cue">scroll ↓</p>
 </header>
 
@@ -248,7 +254,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <!-- I -->
   <section class="chapter" style="--accent:#d9a021">
     <div class="dot reveal">I</div>
-    <div class="ch-head reveal"><p class="ch-kick">when it got real</p><h2 class="ch-title">The Yellow Chapter</h2></div>
+    <div class="ch-head reveal"><p class="ch-kick">when it got real</p><h2 class="ch-title">The QT Chapter</h2></div>
     <div class="ch-text reveal">
       <p>This is where it stopped feeling new and started feeling like <em>us</em>. I was in the middle of an internship and going through a really rough stretch, and you were my support through all of it.</p>
       <p>Somewhere in here our relationship grew up. You were so smart about everything, so supportive, and so kind, and I want you to know how much that held me together.</p>
@@ -261,7 +267,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <!-- II -->
   <section class="chapter" style="--accent:#c8243b">
     <div class="dot reveal">II</div>
-    <div class="ch-head reveal"><p class="ch-kick">we started going out more</p><h2 class="ch-title">Red Sweater Season</h2></div>
+    <div class="ch-head reveal"><p class="ch-kick">red sweater season</p><h2 class="ch-title">Diva Season</h2></div>
     <div class="ch-text reveal">
       <p>Then came the red sweater era: cafés, rooftops, neon signs, and a new place every time we stepped out. We started going out so much more, and somehow every outing turned into a photoshoot.</p>
       <p>I'm not complaining. Look at you.</p>
@@ -273,10 +279,11 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <!-- III -->
   <section class="chapter" style="--accent:#5b4aa0">
     <div class="dot reveal">III</div>
-    <div class="ch-head reveal"><p class="ch-kick">fun, sweet, and really close</p><h2 class="ch-title">The White Sari &amp;<br>the Black Leather Jacket</h2></div>
+    <div class="ch-head reveal"><p class="ch-kick">the white sari &amp; the black leather jacket</p><h2 class="ch-title">The PITTI Season</h2></div>
     <div class="ch-text reveal">
       <p>The white sari. The red roses. And then the black leather jacket thrown over it, like that's the most normal combination in the world. (On you, it was.)</p>
       <p>You were so much fun in these days, really sweet and completely yourself. This is when we became really close. Really emotional. The kind of close where nothing needs explaining.</p>
+      <p>Also known as the PITTI season: full dominating-girlfriend energy, unlocked.</p>
     </div>
     <div class="feat" data-feat="c3"></div>
     <div class="grid" data-grid="c3"></div>
@@ -286,7 +293,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <!-- IV -->
   <section class="chapter" style="--accent:#6f7046">
     <div class="dot reveal">IV</div>
-    <div class="ch-head reveal"><p class="ch-kick">smart, mature… and sometimes adorably not</p><h2 class="ch-title">Comfortable</h2></div>
+    <div class="ch-head reveal"><p class="ch-kick">smart, mature… and sometimes adorably not</p><h2 class="ch-title">The Hottie Period</h2></div>
     <div class="ch-text reveal">
       <p>Then you started showing me all of you. The really smart, really mature you, and the not-so-mature, completely adorable you who does exactly what girlfriends do. You got completely comfortable with me.</p>
       <p>Honestly, that was new for me. I'd never had someone I got to take care of. It wasn't always easy, and I'm so glad it was you who taught me how.</p>
@@ -302,11 +309,9 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
     <div class="ch-head reveal"><p class="ch-kick">a whole new city, together</p><h2 class="ch-title">Our Bangalore</h2></div>
     <div class="ch-text reveal">
       <p>And then we got a whole city. Both of us in Bangalore, both of us doing our internships, both of us figuring out the grown-up version of life, and spending our free time finding new places to eat, new walls to stand against, and new reasons to stay out a little longer.</p>
-      <p>The white shirt. The white tee. And the tee that literally says <em>obsessed</em>, which was honestly a bit on the nose.</p>
+      <p>The white tees, the gallery days, the late nights out.</p>
     </div>
     <div class="feat" data-feat="c5"></div>
-    <p class="sub reveal">the white shirt days</p>
-    <div class="grid" data-grid="c5a"></div>
     <p class="sub reveal">city days</p>
     <div class="grid" data-grid="c5b"></div>
     <p class="sub reveal">city nights</p>
@@ -336,12 +341,10 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
 <section class="band me">
   <p class="kick reveal">a quick confession</p>
   <h2 class="reveal">What you did to me</h2>
-  <ul class="me-list">
-    <li class="reveal"><b>1</b><span>You made me more <strong>mature</strong>.</span></li>
-    <li class="reveal"><b>2</b><span>You made me <strong>wiser</strong>.</span></li>
-    <li class="reveal"><b>3</b><span>You made me <strong>less gullible</strong>, which, apparently, I really needed.</span></li>
-    <li class="reveal"><b>4</b><span>You keep telling me not to be so nice, because you know how much you already look out for me.</span></li>
-  </ul>
+  <div class="confess reveal">
+    <p>You are really mature. When we first met, maine tumhe itna attention nahi diya tha that you deserve, but I hope I am better now, and the only reason I am better is because of you.</p>
+    <p>In my life, I always thought that having a girlfriend would keep me behind in the rat race, but if anything, being with you has made me much more determined, nice, and strong. It's all because you rubbed off on me, and all because of who you are, that you made me better. Thanks again, cutie.</p>
+  </div>
   <p class="lead reveal" style="margin-top:30px">But enough about me.</p>
 </section>
 
@@ -351,10 +354,10 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <h2 class="reveal">Things I know about you</h2>
   <div class="cards">
     <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">⛰️</div><h3>Grit</h3><small>tap</small></div><div class="face back">You never give up. Whatever happens, you'll grind day and night until it's yours. I admire that more than almost anything.</div></div></div>
-    <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">🎯</div><h3>Agency</h3><small>tap</small></div><div class="face back">You know exactly what you want, and you're willing to work hard for it. And then you just… go get it.</div></div></div>
+    <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">🫶</div><h3>Nurturing</h3><small>tap</small></div><div class="face back">You take care of the people you love, and you choose them very carefully. There are only a few, and I'm lucky to be one of them.</div></div></div>
     <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">💪</div><h3>Conviction</h3><small>tap</small></div><div class="face back">You really believe in what you can do. And honestly? You're right. You are that capable.</div></div></div>
     <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">🕵️‍♀️</div><h3>Nonsense detector</h3><small>tap</small></div><div class="face back">You can catch someone's bullshit from a mile away. I'm still learning this from you.</div></div></div>
-    <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">✨</div><h3>Simple goals</h3><small>tap</small></div><div class="face back">You don't complicate things. You keep your goals simple, then you work until they're yours.</div></div></div>
+    <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">🎯</div><h3>Focus</h3><small>tap</small></div><div class="face back">When it's time to focus, nothing can distract you. You know exactly what you want, you're willing to work hard for it, and then you just… go get it.</div></div></div>
     <div class="card reveal" role="button" tabindex="0"><div class="card-in"><div class="face front"><div class="ico">🤍</div><h3>Kind</h3><small>tap</small></div><div class="face back">Smart, supportive, and kind, all at once. You take care of me so much.</div></div></div>
   </div>
 </section>
@@ -372,25 +375,13 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   </div>
 </section>
 
-<!-- ========== FUTURE ========== -->
-<section class="band future">
-  <p class="kick reveal">two kids from IIT Dhanbad</p>
-  <h2 class="reveal">What's next</h2>
-  <div class="years">
-    <div class="year reveal"><b>2027</b><span>I graduate</span></div>
-    <div class="year reveal"><b>2028</b><span>you graduate<br>(Mathematics &amp; Computing,<br>all five years of it)</span></div>
-    <div class="year reveal"><b>∞</b><span>us</span></div>
-  </div>
-  <p class="lead reveal" style="margin-top:26px">A lot of chapters we haven't written yet. I want every one of them with you.</p>
-</section>
-
 <!-- ========== FINAL LETTER ========== -->
 <section class="band finale" id="finale">
   <div class="final-letter reveal">
     <p>A little over three years ago, I had no idea how much you'd change my life. Now I can't picture any of it without you.</p>
     <p>You're the smartest person I know, the kindest, and the most determined about the things that matter. You know what you want and you work for it, and somehow you still find the time to take care of me.</p>
     <p>Thank you for being my support when I needed it, my fun when I forgot how to have it, and my favourite person on every ordinary day in between.</p>
-    <p class="big">I love you. Really, really love you.</p>
+    <p class="big">I love you too, too, too, too…</p>
     <p class="sign">— Arush</p>
   </div>
   <div class="end-btns">
@@ -414,23 +405,22 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
 /* ---------------- photos ---------------- */
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>"p"+String(a+i).padStart(2,"0"));
 const CH={
-  c1:{name:"The Yellow Chapter",ids:range(1,9),feat:{p03:"the two of us",p08:"this face",p09:"a flower for the table"}},
-  c2:{name:"Red Sweater Season",ids:range(10,21),feat:{p15:"shine bright (you did)",p17:"red is your colour",p20:"earmuff era"}},
-  c3:{name:"The White Sari & the Black Leather Jacket",ids:[...range(22,38),"p80"],feat:{p26:"festival night",p35:"that smile",p38:"sari + leather jacket = iconic"}},
-  c4:{name:"Comfortable",ids:range(39,47),feat:{p43:"unfair, honestly",p45:"caught you smiling",p46:"the little kick"}},
-  c5a:{name:"Our Bangalore",ids:range(48,56)},
-  c5b:{name:"Our Bangalore",ids:[...range(57,72),"p81"]},
+  c1:{name:"The QT Chapter",ids:range(1,9),feat:{p03:"the two of us",p08:"this face",p09:"a flower for the table"}},
+  c2:{name:"Diva Season",ids:range(10,21),feat:{p15:"shine bright (you did)",p17:"red is your colour",p20:"earmuff era"}},
+  c3:{name:"The PITTI Season",ids:[...range(22,38),"p80"],feat:{p26:"festival night",p35:"that smile",p38:"sari + leather jacket = iconic"}},
+  c4:{name:"The Hottie Period",ids:range(39,47),feat:{p43:"unfair, honestly",p45:"caught you smiling",p46:"the little kick"}},
+  c5b:{name:"Our Bangalore",ids:[...range(59,72),"p81"]},
   c5c:{name:"Our Bangalore",ids:[...range(73,79),"p82"]},
-  c6:{name:"Back Home",ids:range(83,89),feat:{p87:"hoodie season",p86:"festival of lights",p89:"coat shopping"}}
+  c6:{name:"Back Home",ids:[...range(48,58),...range(83,89)],feat:{p58:"obsessed (accurate)",p56:"this laugh",p87:"hoodie season"}}
 };
 // Bangalore's three featured photos are pulled from its sub-galleries
-const C5FEAT={p58:"obsessed (accurate)",p67:"gallery day",p74:"city nights"};
+const C5FEAT={p69:"balcony days",p67:"gallery day",p74:"city nights"};
 const ROT=[-4,3,-2,5,-3];
 const LANDSCAPE=["p44","p60","p61","p62","p67","p68","p75","p77","p79"];
 const ALL=[]; // global order for the lightbox
 function addToAll(id,chName,cap){ALL.push({id,ch:chName,cap:cap||""});return ALL.length-1}
 function fig(id,idx){
-  const f=document.createElement("figure");f.className="reveal";f.dataset.i=idx;
+  const f=document.createElement("figure");f.dataset.i=idx;
   const land=LANDSCAPE.includes(id);
   f.innerHTML=`<img src="img/s/${id}.jpg" loading="lazy" decoding="async" width="${land?640:480}" height="${land?480:640}" alt="${CHN(id)}, photo">`;
   return f;
@@ -448,7 +438,7 @@ function build(){
     let feat=key==="c5"?C5FEAT:CH[key].feat; let n=0;
     const name=key==="c5"?"Our Bangalore":CH[key].name;
     for(const id in feat){ featEl.appendChild(polaroid(id,feat[id],addToAll(id,name,feat[id]),ROT[n++%ROT.length])); }
-    const grids=key==="c5"?["c5a","c5b","c5c"]:[key];
+    const grids=key==="c5"?["c5b","c5c"]:[key];
     for(const g of grids){
       const el=document.querySelector(`[data-grid="${g}"]`);
       for(const id of CH[g].ids){ if(feat[id])continue; el.appendChild(fig(id,addToAll(id,CH[g].name))); }
@@ -460,21 +450,12 @@ build();
 /* sanity: every photo exactly once */
 (function(){const seen=ALL.map(a=>a.id);const want=range(1,89);const missing=want.filter(x=>!seen.includes(x));const dup=seen.filter((x,i)=>seen.indexOf(x)!==i);if(missing.length||dup.length)console.warn("photo check",{missing,dup});})();
 
-/* ---------------- months counter ---------------- */
-(function(){
-  const now=new Date(); const m=(now.getFullYear()-2023)*12+(now.getMonth()-9);
-  const y=Math.floor(m/12), r=m%12;
-  const words=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven"];
-  const yy=y<12?words[y]:y, rr=words[r];
-  let s=y>0?`${yy} year${y===1?"":"s"}`:""; if(r>0)s+=(s?", ":"")+`${rr} month${r===1?"":"s"}`;
-  document.getElementById("count").textContent=(s||"a while")+", and counting";
-})();
 
 /* ---------------- music ---------------- */
 let musicWasOn=false;
 const Music=(()=>{
   // An original, gentle lullaby in D major: soft pad + warm broken chords + a music-box melody, with reverb. ~56 s loop.
-  let ctx,master,bus,timer,next=0,step=0,loop=0,playing=false,fileAudio=null,useFile=false;
+  let ctx,master,bus,timer,next=0,step=0,loop=0,playing=false;
   const beat=60/68, e8=beat/2;
   const CH={D:{r:50,m:0,pad:[62,66,69]},A:{r:45,m:0,pad:[61,64,69]},Bm:{r:47,m:1,pad:[62,66,71]},G:{r:43,m:0,pad:[62,67,71]}};
   const S=[ // [chord, melody: [beat, midi, beats]]
@@ -544,22 +525,29 @@ const Music=(()=>{
   }
   function stopSynth(){
     if(!ctx) return; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value,ctx.currentTime); master.gain.linearRampToValueAtTime(0,ctx.currentTime+.5);
-    setTimeout(()=>{if(!playing){clearInterval(timer);ctx.suspend()}},600);
+    setTimeout(()=>{if(!synthOn){clearInterval(timer); if(!playing) ctx.suspend()}},600);
   }
+  // The song (Jutti Meri, official YouTube video) plays first; the built-in lullaby is the backup if it can't start.
+  let mode=null, synthOn=false, ytTimer=null;
+  const ytOk=()=>!!(window.YTP&&window.YTP.playVideo);
+  function synthGo(){ mode="synth"; if(!synthOn){ synthOn=true; startSynth(); } }
+  function synthHalt(){ if(synthOn){ synthOn=false; stopSynth(); } }
   function play(){
     playing=true; ui();
-    // If a file named music.mp3 sits next to this page, play it; otherwise use the built-in lullaby.
-    if(fileAudio===null){
-      fileAudio=new Audio("music.mp3"); fileAudio.loop=true; fileAudio.volume=.7;
-      if(!ctx) initCtx(); ctx.resume(); // unlock audio inside the tap (iOS needs this)
-      fileAudio.play().then(()=>{useFile=true; if(!playing) fileAudio.pause()}).catch(()=>{fileAudio=false; if(playing) startSynth()});
-      return;
-    }
-    if(useFile) fileAudio.play(); else startSynth();
+    if(!ctx) initCtx(); ctx.resume(); // unlock audio inside the tap (iOS needs this)
+    if(ytOk()){
+      mode="yt"; try{ YTP.unMute(); YTP.setVolume(85); YTP.playVideo(); }catch(e){}
+      clearTimeout(ytTimer);
+      ytTimer=setTimeout(()=>{ let st=-1; try{st=YTP.getPlayerState()}catch(e){} if(playing&&mode==="yt"&&st!==1&&st!==3) synthGo(); },4000);
+    } else synthGo();
   }
-  function pause(){ playing=false; ui(); if(useFile) fileAudio.pause(); else stopSynth(); }
+  function pause(){ playing=false; ui(); clearTimeout(ytTimer); if(ytOk()) try{YTP.pauseVideo()}catch(e){} synthHalt(); }
+  function fromYT(st){ // the song was started or paused from its own player
+    if(st===1){ clearTimeout(ytTimer); synthHalt(); mode="yt"; if(!playing){playing=true;ui()} }
+    else if(st===2&&mode==="yt"&&playing){ playing=false; ui(); }
+  }
   function ui(){const b=document.getElementById("musicBtn"); b.classList.toggle("on",playing)}
-  return {play,pause,toggle:()=>playing?pause():play(),get on(){return playing}};
+  return {play,pause,fromYT,toggle:()=>playing?pause():play(),get on(){return playing}};
 })();
 document.getElementById("musicBtn").addEventListener("click",()=>{musicWasOn=false; Music.toggle()});
 
@@ -590,6 +578,8 @@ document.addEventListener("click",e=>{if(e.target.closest("button,figure,video,#
 /* ---------------- scroll reveal + progress ---------------- */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+function revealCheck(){const h=innerHeight;document.querySelectorAll(".reveal:not(.in)").forEach(el=>{if(el.getBoundingClientRect().top<h)el.classList.add("in")})}
+addEventListener("scroll",()=>requestAnimationFrame(revealCheck),{passive:true}); setInterval(revealCheck,1500);
 const prog=document.getElementById("progress");
 addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
 
@@ -638,6 +628,13 @@ lb.addEventListener("click",e=>{if(e.target===lb)lbClose()});
 addEventListener("keydown",e=>{if(!lb.classList.contains("show"))return;if(e.key==="Escape")lbClose();if(e.key==="ArrowRight")lbShow(cur+1);if(e.key==="ArrowLeft")lbShow(cur-1)});
 let tx=null; lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)lbShow(cur+(dx<0?1:-1));tx=null});
+/* ---------------- our song (YouTube) ---------------- */
+window.onYouTubeIframeAPIReady=function(){
+  new YT.Player("yt",{videoId:"XV--2ysknlk",width:"100%",height:"100%",
+    playerVars:{playsinline:1,loop:1,playlist:"XV--2ysknlk",rel:0,modestbranding:1},
+    events:{onReady:e=>{window.YTP=e.target}, onStateChange:e=>Music.fromYT(e.data)}});
+};
 </script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
