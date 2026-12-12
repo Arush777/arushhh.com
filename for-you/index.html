@@ -473,44 +473,73 @@ build();
 /* ---------------- music ---------------- */
 let musicWasOn=false;
 const Music=(()=>{
-  let ctx,master,timer,next=0,step=0,playing=false,fileAudio=null,useFile=false;
-  const beat=60/74, e8=beat/2;
-  const bars=[
-    {arp:[53,60,65,69,65,60],mel:[[0,81,2],[2,79,1]]},
-    {arp:[50,57,62,65,62,57],mel:[[0,77,1.5],[1.5,76,.5],[2,74,1]]},
-    {arp:[46,53,58,62,58,53],mel:[[0,74,2],[2,72,1]]},
-    {arp:[48,55,60,64,60,55],mel:[[0,72,1],[1,76,1],[2,79,1]]},
-    {arp:[53,60,65,69,65,60],mel:[[0,81,1.5],[1.5,84,.5],[2,81,1]]},
-    {arp:[45,52,57,60,57,52],mel:[[0,79,1],[1,76,2]]},
-    {arp:[46,53,58,62,58,53],mel:[[0,77,1],[1,74,1],[2,72,1]]},
-    {arp:[48,55,60,64,60,55],mel:[[0,72,1],[1,76,1],[2,77,1]]}
+  // An original, gentle lullaby in D major: soft pad + warm broken chords + a music-box melody, with reverb. ~56 s loop.
+  let ctx,master,bus,timer,next=0,step=0,loop=0,playing=false,fileAudio=null,useFile=false;
+  const beat=60/68, e8=beat/2;
+  const CH={D:{r:50,m:0,pad:[62,66,69]},A:{r:45,m:0,pad:[61,64,69]},Bm:{r:47,m:1,pad:[62,66,71]},G:{r:43,m:0,pad:[62,67,71]}};
+  const S=[ // [chord, melody: [beat, midi, beats]]
+    ["D",[[0,78,1.5],[1.5,76,.5],[2,74,1],[3,69,1]]],
+    ["A",[[0,73,1.5],[1.5,74,.5],[2,76,2]]],
+    ["Bm",[[0,74,1],[1,78,1],[2,83,1.5],[3.5,81,.5]]],
+    ["G",[[0,79,3],[3,78,.5],[3.5,76,.5]]],
+    ["D",[[0,78,1.5],[1.5,76,.5],[2,74,1],[3,78,1]]],
+    ["A",[[0,81,1.5],[1.5,79,.5],[2,76,2]]],
+    ["G",[[0,74,1],[1,76,1],[2,78,1],[3,79,1]]],
+    ["A",[[0,76,2],[2,69,1],[3,73,1]]],
+    ["Bm",[[0,83,1.5],[1.5,81,.5],[2,78,2]]],
+    ["G",[[0,79,1],[1,81,1],[2,83,2]]],
+    ["D",[[0,81,1.5],[1.5,78,.5],[2,74,1],[3,76,1]]],
+    ["A",[[0,78,1],[1,76,1],[2,73,2]]],
+    ["Bm",[[0,71,1],[1,74,1],[2,78,1],[3,83,1]]],
+    ["G",[[0,81,1.5],[1.5,79,.5],[2,78,1],[3,79,1]]],
+    ["A",[[0,76,1],[1,78,1],[2,79,1],[3,81,1]]],
+    ["D",[[0,78,1],[1,74,3]]]
   ];
   const f=m=>440*Math.pow(2,(m-69)/12);
-  function tone(m,t,vel,decay){
-    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vel,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+decay);
-    g.connect(master);
-    [[1,1],[3,.12],[4.2,.04]].forEach(([mul,amp])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f(m)*mul;og.gain.value=amp;o.connect(og);og.connect(g);o.start(t);o.stop(t+decay+.05)});
+  function voice(m,t,vel,decay,parts,type,cut){
+    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vel,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+decay);
+    let out=g; if(cut){const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cut;g.connect(lp);out=lp}
+    out.connect(bus);
+    parts.forEach(([mul,amp])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=type;o.frequency.value=f(m)*mul;og.gain.value=amp;o.connect(og);og.connect(g);o.start(t);o.stop(t+decay+.05)});
+  }
+  const bell=(m,t,v)=>voice(m,t,v,2.6,[[1,1],[2,.18],[3,.07],[4.01,.04]],"sine",0);
+  const keys=(m,t,v)=>voice(m,t,v,1.9,[[1,1],[2,.12]],"triangle",1500);
+  function pad(notes,t,len){
+    notes.forEach(m=>{[-7,7].forEach(dt=>{
+      const o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+      o.type="triangle";o.frequency.value=f(m);o.detune.value=dt;lp.type="lowpass";lp.frequency.value=900;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.011,t+1.4);g.gain.setValueAtTime(.011,t+len-.3);g.gain.linearRampToValueAtTime(0,t+len+1.2);
+      o.connect(lp);lp.connect(g);g.connect(bus);o.start(t);o.stop(t+len+1.3);
+    })});
   }
   function sched(){
-    while(next<ctx.currentTime+.25){
-      const b=bars[Math.floor(step/6)%bars.length], pos=step%6;
-      tone(b.arp[pos],next,.045,1.2);
-      if(pos===0) tone(b.arp[0]-12,next,.05,2.4);
-      for(const [off,m,d] of b.mel) if(off*2===pos) tone(m,next,.085,Math.max(1.4,d*beat*1.6));
-      next+=e8; step++;
+    while(next<ctx.currentTime+.3){
+      const bi=Math.floor(step/8)%S.length, pos=step%8, [cn,mel]=S[bi], c=CH[cn], r=c.r+12, third=c.m?3:4;
+      if(pos===0){ pad(c.pad,next,beat*4); keys(c.r,next,.07); if(loop%2===1&&bi%4===0) bell(c.pad[2]+24,next+beat*2,.025); }
+      if(pos===4) keys(c.r+7,next,.035);
+      const arp=[r,r+7,r+12,r+12+third,r+19,r+12+third,r+12,r+7];
+      keys(arp[pos],next,.028);
+      for(const [b,m,d] of mel) if(b*2===pos) bell(m,next,.075);
+      next+=e8; step++; if(step%(S.length*8)===0) loop++;
     }
+  }
+  function impulse(sec){
+    const n=Math.floor(ctx.sampleRate*sec), buf=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+    return buf;
   }
   function initCtx(){
     try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){} // lets music play with the iPhone silent switch on (newer iOS)
     ctx=new (window.AudioContext||window.webkitAudioContext)();
-    master=ctx.createGain(); master.gain.value=0;
-    const dl=ctx.createDelay(); dl.delayTime.value=.36; const fb=ctx.createGain(); fb.gain.value=.28; const wet=ctx.createGain(); wet.gain.value=.3; const lp=ctx.createBiquadFilter(); lp.frequency.value=2600;
-    master.connect(ctx.destination); master.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(ctx.destination);
+    master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    bus=ctx.createGain(); bus.gain.value=1;
+    const dry=ctx.createGain(); dry.gain.value=.75; bus.connect(dry); dry.connect(master);
+    const rev=ctx.createConvolver(); rev.buffer=impulse(3.2); const wet=ctx.createGain(); wet.gain.value=.55; bus.connect(rev); rev.connect(wet); wet.connect(master);
   }
   function startSynth(){
     if(!ctx) initCtx();
     ctx.resume(); next=ctx.currentTime+.1;
-    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value,ctx.currentTime); master.gain.linearRampToValueAtTime(.9,ctx.currentTime+2.5);
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value,ctx.currentTime); master.gain.linearRampToValueAtTime(1.8,ctx.currentTime+3);
     clearInterval(timer); timer=setInterval(sched,60);
   }
   function stopSynth(){
@@ -519,7 +548,7 @@ const Music=(()=>{
   }
   function play(){
     playing=true; ui();
-    // If a file named music.mp3 sits next to this page, play it; otherwise use the built-in music box.
+    // If a file named music.mp3 sits next to this page, play it; otherwise use the built-in lullaby.
     if(fileAudio===null){
       fileAudio=new Audio("music.mp3"); fileAudio.loop=true; fileAudio.volume=.7;
       if(!ctx) initCtx(); ctx.resume(); // unlock audio inside the tap (iOS needs this)
