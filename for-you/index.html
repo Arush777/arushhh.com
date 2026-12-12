@@ -536,7 +536,7 @@ const Music=(()=>{
     playing=true; ui();
     if(!ctx) initCtx(); ctx.resume(); // unlock audio inside the tap (iOS needs this)
     if(ytOk()){
-      mode="yt"; try{ YTP.unMute(); YTP.setVolume(85); YTP.playVideo(); }catch(e){}
+      mode="yt"; try{ YTP.unMute(); YTP.setVolume(85); if(!window.__songStarted){ window.__songStarted=true; YTP.seekTo(SONG.hook,true); } YTP.playVideo(); }catch(e){}
       clearTimeout(ytTimer);
       ytTimer=setTimeout(()=>{ let st=-1; try{st=YTP.getPlayerState()}catch(e){} if(playing&&mode==="yt"&&st!==1&&st!==3) synthGo(); },4000);
     } else synthGo();
@@ -629,11 +629,15 @@ addEventListener("keydown",e=>{if(!lb.classList.contains("show"))return;if(e.key
 let tx=null; lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)lbShow(cur+(dx<0?1:-1));tx=null});
 /* ---------------- our song (YouTube) ---------------- */
+const SONG={hook:163,cut:199};
 window.onYouTubeIframeAPIReady=function(){
   new YT.Player("yt",{videoId:"XV--2ysknlk",width:"100%",height:"100%",
-    playerVars:{playsinline:1,loop:1,playlist:"XV--2ysknlk",rel:0,modestbranding:1},
-    events:{onReady:e=>{window.YTP=e.target}, onStateChange:e=>Music.fromYT(e.data)}});
+    playerVars:{playsinline:1,start:SONG.hook,rel:0,modestbranding:1},
+    events:{onReady:e=>{window.YTP=e.target},
+            onStateChange:e=>{ if(e.data===0){ e.target.seekTo(0,true); e.target.playVideo(); } Music.fromYT(e.data); }}});
 };
+// Start on the hook (YouTube's "most replayed" part, about 2:43), then at 3:19, before the fade-out, go back to the start of the song and keep looping the whole song.
+setInterval(()=>{ try{ if(window.YTP&&YTP.getPlayerState()===1&&YTP.getCurrentTime()>=SONG.cut) YTP.seekTo(0,true); }catch(e){} },300);
 </script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
