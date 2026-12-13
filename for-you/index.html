@@ -496,29 +496,33 @@ const Music=(()=>{
     if(!ctx) return; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value,ctx.currentTime); master.gain.linearRampToValueAtTime(0,ctx.currentTime+.5);
     setTimeout(()=>{if(!synthOn){clearInterval(timer); if(!playing) ctx.suspend()}},600);
   }
-  // The song (Jutti Meri, official YouTube video) plays first; the built-in lullaby is the backup if it can't start.
-  let mode=null, synthOn=false, ytTimer=null;
+  // Only Jutti Meri plays (official YouTube video, hidden). If YouTube is slow, still loading, or showing an ad,
+  // we keep waiting and retrying the song; there is no other backup music.
+  let ytTimer=null;
   const ytOk=()=>!!(window.YTP&&window.YTP.playVideo);
-  function synthGo(){ mode="synth"; if(!synthOn){ synthOn=true; startSynth(); } }
-  function synthHalt(){ if(synthOn){ synthOn=false; stopSynth(); } }
+  const ytState=()=>{try{return YTP.getPlayerState()}catch(e){return -1}};
+  function ytStart(){
+    if(!ytOk()) return;
+    try{ YTP.unMute(); YTP.setVolume(85); if(!window.__songStarted){ window.__songStarted=true; YTP.seekTo(SONG.hook,true); } YTP.playVideo(); }catch(e){}
+  }
+  function check(){ if(!playing) return; const st=ytState(); if(st!==1&&st!==3) ytStart(); ytTimer=setTimeout(check,3000); }
   function play(){
     playing=true; ui();
-    if(!ctx) initCtx(); ctx.resume(); // unlock audio inside the tap (iOS needs this)
-    if(ytOk()){
-      mode="yt"; try{ YTP.unMute(); YTP.setVolume(85); if(!window.__songStarted){ window.__songStarted=true; YTP.seekTo(SONG.hook,true); } YTP.playVideo(); }catch(e){}
-      clearTimeout(ytTimer);
-      ytTimer=setTimeout(()=>{ let st=-1; try{st=YTP.getPlayerState()}catch(e){} if(playing&&mode==="yt"&&st!==1&&st!==3) synthGo(); },4000);
-    } else synthGo();
+    try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+    ytStart();
+    clearTimeout(ytTimer); ytTimer=setTimeout(check,3000);
   }
-  function pause(){ playing=false; ui(); clearTimeout(ytTimer); if(ytOk()) try{YTP.pauseVideo()}catch(e){} synthHalt(); }
-  function fromYT(st){ // the song was started or paused from its own player
-    if(st===1){ clearTimeout(ytTimer); synthHalt(); mode="yt"; if(!playing){playing=true;ui()} }
-    else if(st===2&&mode==="yt"&&playing){ playing=false; ui(); }
+  function ready(){ if(playing) ytStart(); } // YouTube finished loading after she tapped
+  function retryOnTap(){ if(playing&&ytOk()){ const st=ytState(); if(st!==1&&st!==3) ytStart(); } } // any tap is a fresh chance if the phone blocked autoplay
+  function pause(){ playing=false; ui(); clearTimeout(ytTimer); if(ytOk()) try{YTP.pauseVideo()}catch(e){} }
+  function fromYT(st){
+    if(st===1){ if(!playing){playing=true;ui()} }
   }
   function ui(){const b=document.getElementById("musicBtn"); b.classList.toggle("on",playing)}
-  return {play,pause,fromYT,toggle:()=>playing?pause():play(),get on(){return playing}};
+  return {play,pause,fromYT,ready,retryOnTap,toggle:()=>playing?pause():play(),get on(){return playing}};
 })();
 document.getElementById("musicBtn").addEventListener("click",()=>{musicWasOn=false; Music.toggle()});
+document.addEventListener("pointerdown",e=>{ if(!e.target.closest("#musicBtn,#vidBtn")) Music.retryOnTap(); },{passive:true});
 
 /* ---------------- envelope ---------------- */
 const env=document.getElementById("envelope"), intro=document.getElementById("intro"), note=document.getElementById("note");
@@ -602,7 +606,7 @@ const SONG={hook:170,cut:207};
 window.onYouTubeIframeAPIReady=function(){
   new YT.Player("yt",{videoId:"XV--2ysknlk",width:"100%",height:"100%",
     playerVars:{playsinline:1,start:SONG.hook,rel:0,modestbranding:1},
-    events:{onReady:e=>{window.YTP=e.target},
+    events:{onReady:e=>{window.YTP=e.target; Music.ready()},
             onStateChange:e=>{ if(e.data===0){ e.target.seekTo(SONG.hook,true); e.target.playVideo(); } Music.fromYT(e.data); }}});
 };
 // Loop the main part: start at 2:50 (the line before "thumak thumak"), and when the song ends at 3:27 (before the closing promo), go back to 2:50.
