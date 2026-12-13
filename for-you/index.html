@@ -255,23 +255,14 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <section class="chapter" style="--accent:#d9a021">
     <div class="dot reveal">I</div>
     <div class="ch-head reveal"><p class="ch-kick">when it got real</p><h2 class="ch-title">The Cutie Chapter</h2></div>
-    <div class="ch-text reveal">
-      <p>This is where it stopped feeling new and started feeling like <em>us</em>. I was in the middle of an internship and going through a really rough stretch, and you were my support through all of it.</p>
-      <p>Somewhere in here our relationship grew up. You were so smart about everything, so supportive, and so kind, and I want you to know how much that held me together.</p>
-    </div>
     <div class="feat" data-feat="c1"></div>
     <div class="grid" data-grid="c1"></div>
-    <p class="quote reveal">In my roughest season,<br>you were the calm.</p>
   </section>
 
   <!-- II -->
   <section class="chapter" style="--accent:#c8243b">
     <div class="dot reveal">II</div>
     <div class="ch-head reveal"><p class="ch-kick">red sweater season</p><h2 class="ch-title">Diva Season</h2></div>
-    <div class="ch-text reveal">
-      <p>Then came the red sweater era: cafés, rooftops, neon signs, and a new place every time we stepped out. We started going out so much more, and somehow every outing turned into a photoshoot.</p>
-      <p>I'm not complaining. Look at you.</p>
-    </div>
     <div class="feat" data-feat="c2"></div>
     <div class="grid" data-grid="c2"></div>
   </section>
@@ -280,25 +271,14 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <section class="chapter" style="--accent:#5b4aa0">
     <div class="dot reveal">III</div>
     <div class="ch-head reveal"><p class="ch-kick">the white sari &amp; the black leather jacket</p><h2 class="ch-title">The PITTI Season</h2></div>
-    <div class="ch-text reveal">
-      <p>The white sari. The red roses. And then the black leather jacket thrown over it, like that's the most normal combination in the world. (On you, it was.)</p>
-      <p>You were so much fun in these days, really sweet and completely yourself. This is when we became really close. Really emotional. The kind of close where nothing needs explaining.</p>
-      <p>Also known as the PITTI season: full dominating-girlfriend energy, unlocked.</p>
-    </div>
     <div class="feat" data-feat="c3"></div>
     <div class="grid" data-grid="c3"></div>
-    <p class="quote reveal">The closer we got,<br>the more fun it became.</p>
   </section>
 
   <!-- IV -->
   <section class="chapter" style="--accent:#6f7046">
     <div class="dot reveal">IV</div>
     <div class="ch-head reveal"><p class="ch-kick">smart, mature… and sometimes adorably not</p><h2 class="ch-title">The Hottie Period</h2></div>
-    <div class="ch-text reveal">
-      <p>Then you started showing me all of you. The really smart, really mature you, and the not-so-mature, completely adorable you who does exactly what girlfriends do. You got completely comfortable with me.</p>
-      <p>Honestly, that was new for me. I'd never had someone I got to take care of. It wasn't always easy, and I'm so glad it was you who taught me how.</p>
-      <p>Also, for the record: you are unfairly hot, beautiful, and cute, all at the same time. It's a problem.</p>
-    </div>
     <div class="feat" data-feat="c4"></div>
     <div class="grid" data-grid="c4"></div>
   </section>
@@ -307,28 +287,16 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
   <section class="chapter" style="--accent:#3478b0">
     <div class="dot reveal">V</div>
     <div class="ch-head reveal"><p class="ch-kick">a whole new city, together</p><h2 class="ch-title">Our Bangalore</h2></div>
-    <div class="ch-text reveal">
-      <p>And then we got a whole city. Both of us in Bangalore, both of us doing our internships, both of us figuring out the grown-up version of life, and spending our free time finding new places to eat, new walls to stand against, and new reasons to stay out a little longer.</p>
-      <p>The white tees, the gallery days, the late nights out.</p>
-    </div>
     <div class="feat" data-feat="c5"></div>
-    <p class="sub reveal">city days</p>
     <div class="grid" data-grid="c5b"></div>
-    <p class="sub reveal">city nights</p>
     <div class="grid" data-grid="c5c"></div>
-    <p class="quote reveal">New city, same us.<br>Just more of it.</p>
   </section>
 
   <!-- VI -->
   <section class="chapter" style="--accent:#8a2f45">
     <div class="dot reveal">VI</div>
     <div class="ch-head reveal"><p class="ch-kick">the everyday stuff</p><h2 class="ch-title">Back Home</h2></div>
-    <div class="ch-text reveal">
-      <p>Then we came back. We hung out, we ate, we did absolutely nothing important together, and it turns out that's my favourite thing in the world.</p>
-      <p>And of course, I had to include this.</p>
-    </div>
     <div class="vid-wrap reveal">
-      <p class="vid-cap">exhibit A: cuteness</p>
       <div class="phone"><video id="vid" src="img/v01.mp4" poster="img/v01.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
       <button class="vid-btn" id="vidBtn">🔊 tap for sound</button>
     </div>
@@ -430,7 +398,7 @@ function fig(id,idx){
 function CHN(id){for(const k in CH){if(CH[k].ids.includes(id))return CH[k].name}return""}
 function polaroid(id,cap,idx,r){
   const f=document.createElement("figure");f.className="polaroid reveal";f.dataset.i=idx;f.style.transform=`rotate(${r}deg)`;
-  f.innerHTML=`<img src="img/s/${id}.jpg" loading="lazy" decoding="async" alt="${cap}"><figcaption>${cap}</figcaption>`;
+  f.innerHTML=`<img src="img/s/${id}.jpg" loading="lazy" decoding="async" alt="${cap}"><figcaption></figcaption>`;
   return f;
 }
 function build(){
