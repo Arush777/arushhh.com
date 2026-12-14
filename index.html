@@ -284,6 +284,12 @@
         <p>Structure-aware KV-cache eviction for long agent traces. Protects system, tool-schema, constraint, sink and recent tokens instead of the oldest ones. Over 15,360 generations on Qwen3-8B and Llama-3.1-8B it kept task state in <b>112/120</b> cases versus 1/120 for position-blind eviction; KV payload −28%, peak GPU memory −13%, at 11–12% latency overhead.</p>
         <p class="pills"><span>PyTorch</span><span>Transformers</span><span>KV cache</span></p>
       </a>
+      <a class="card wide" data-lens href="https://github.com/Arush777/system-one-extraction" target="_blank" rel="noopener">
+        <div class="card-top"><span class="when">2026</span><span class="status">75.13% live score · 10.2 s</span></div>
+        <h3>System-1 structured extraction</h3>
+        <p>Lossfunk × Interfaze System One Extraction Challenge. Post-trained one Qwen3.5-9B checkpoint to turn long emails, OCR'd invoices and call transcripts plus a JSON Schema into valid JSON in a single non-thinking pass. Stage-1 LoRA SFT on ~4,500 audited and programmatically exact rows, then per-field credit-assignment GRPO that sends each reward only to that field's tokens (offline DPO lost 1.94 points). An exact-FP32 RL–SFT merge quantised to W8A8 FP8 for Blackwell took the private leaderboard from <b>72.86% to 75.13%</b> and latency from 13.2 s to 10.2 s. All ten checkpoints are public on Hugging Face.</p>
+        <p class="pills"><span>Qwen3.5-9B</span><span>LoRA SFT</span><span>GRPO</span><span>FP8 W8A8</span><span>vLLM</span></p>
+      </a>
       <a class="card" data-lens href="https://github.com/NoviceCoderInfinity/clauders" target="_blank" rel="noopener">
         <div class="card-top"><span class="when">2026</span><span class="status">5th / 80,000</span></div>
         <h3>Business entity resolution</h3>
